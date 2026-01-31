@@ -55,4 +55,7 @@ RUN npm config set registry ${NPM_REGISTRY} && npm i
 COPY *.js ./
 COPY src/ ./src/
 
+# 暴露健康检查端口
+EXPOSE 8080
+
 CMD ["npm", "run", "dev"]

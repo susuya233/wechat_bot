@@ -252,3 +252,15 @@ program
 //     console.log(path.resolve(__dirname, '../.env'))
 //   })
 program.parse()
+
+// --- 健康检查服务器 ---
+// ClawCloud Run 等平台需要应用监听一个端口以通过存活检查
+import http from 'http'
+const PORT = process.env.PORT || 8080
+const healthServer = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' })
+  res.end('Health Check OK')
+})
+healthServer.listen(PORT, () => {
+  console.log(`🚀 Health check server is running on port ${PORT}`)
+})
